@@ -1,0 +1,13 @@
+#!/bin/sh
+# The first program on the board. Mounts what is needed, loads the driver, then does what the kernel command line says.
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/tmp TERM=dumb
+mount -t proc proc /proc; mount -t sysfs sys /sys; mount -t devtmpfs dev /dev 2>/dev/null; mkdir -p /dev/pts /dev/shm
+mount -t devpts pts /dev/pts; mount -t tmpfs tmp /tmp; mount -t tmpfs run /run; mount -t debugfs debug /sys/kernel/debug
+mount -t 9p -o trans=virtio,version=9p2000.L,msize=512000 share /share
+ip link set lo up; ip link set eth0 up; ip addr add 10.0.2.15/24 dev eth0; ip route add default via 10.0.2.2
+insmod "/share/$(sed -n 's/.*fl.kernel=\([a-z]*\).*/\1/p' /proc/cmdline)/firstlight.ko"
+run=$(sed -n 's/.*fl.run=\([^ ]*\).*/\1/p' /proc/cmdline)
+echo "board ready in $(cut -d' ' -f1 /proc/uptime) s"
+if [ -n "$run" ]; then sh "/share/$run"; echo "board exit $?"; else setsid -c sh </dev/ttyAMA0 >/dev/ttyAMA0 2>&1; fi
+sync; echo o > /proc/sysrq-trigger
+while :; do :; done  # the first program must not end, not even now that the disk is gone

@@ -1,0 +1,21 @@
+[project]
+name = "first-light"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2"]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 150
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["PLW1510", "SIM115"]  # tests look at the exit code themselves, and keep a log open while a program writes to it

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Light</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'><path fill='%231c1c1c' d='M0 0h4v4H0z'/><path fill='%23c98a12' d='M.4.4h1.4v1.4H.4z'/><path fill='%234a78d6' d='M2.2.4h1.4v1.4H2.2z'/><path fill='%23d0555f' d='M.4 2.2h1.4v1.4H.4z'/><path fill='%23eee' d='M2.2 2.2h1.4v1.4H2.2z'/></svg>">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header>
+  <h1>First Light</h1>
+  <p id="where">Starting</p>
+  <button id="power" class="patch">Pull the power</button>
+</header>
+
+<main>
+  <section class="view" aria-label="Live picture">
+    <div class="glass">
+      <canvas id="picture" width="640" height="480"></canvas>
+      <canvas id="raw" width="640" height="480" hidden></canvas>
+      <canvas id="loupe" width="168" height="168" hidden></canvas>
+      <p id="note" role="status">Waiting for the first picture</p>
+    </div>
+    <div class="dials">
+      <label>Lamp colour <input id="warmth" type="range" min="-100" max="100" value="0" aria-valuetext="daylight"><output id="warmth-says">daylight</output></label>
+      <label>Lamp brightness <input id="bright" type="range" min="-100" max="60" value="0"><output id="bright-says">normal</output></label>
+      <fieldset>
+        <legend>Look at</legend>
+        <button id="table" class="patch" aria-pressed="true">The table</button><button id="webcam" class="patch" aria-pressed="false">My webcam</button>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="journey" aria-label="How long each picture takes">
+    <div class="total"><strong id="total">–</strong><span>milliseconds from light to screen,<br>half of the pictures are faster</span></div>
+    <canvas id="bars" aria-label="The newest pictures, one bar each. The numbers above the buttons say the same."></canvas>
+    <p id="tip" hidden></p>
+    <div class="dials">
+      <label>Packets lost <input id="loss" type="range" min="0" max="30" value="0"><output id="loss-says">none</output></label>
+      <label>Delay, one way <input id="delay" type="range" min="0" max="200" step="5" value="0"><output id="delay-says">none</output></label>
+      <label>Speed of the link <input id="speed" type="range" min="0" max="100" value="100"><output id="speed-says">no limit</output></label>
+    </div>
+  </section>
+
+  <section class="chart" aria-label="The path of a picture, and ways to break it">
+    <div style="--ink:#c98a12"><h2>Sensor <b id="n-sensor">–</b></h2><p id="s-sensor">&nbsp;</p>
+      <button class="patch" data-fault="sensor_cut">Cut the cable</button><button class="patch" data-fault="sensor_dead">Make it go silent</button><button class="patch" id="see-raw" aria-pressed="false">See what it sees</button></div>
+    <div style="--ink:#d0555f"><h2>Chip <b id="n-chip">–</b></h2><p id="s-chip">&nbsp;</p>
+      <button class="patch" data-fault="stall_bus">Stall its memory</button><button class="patch" data-fault="refuse_bus">Refuse its writes</button></div>
+    <div style="--ink:#4a78d6"><h2>Linux <b id="n-driver">–</b></h2><p id="s-driver">&nbsp;</p>
+      <button class="patch" data-fault="lose_irq">Lose interrupts</button><button class="patch" id="unplug" data-board>Unplug the camera</button><button class="patch" id="stress" data-board aria-pressed="false">Keep it busy</button></div>
+    <div style="--ink:#7a9a1e" role="group" aria-label="Encoder: what to do after a loss"><h2>Encoder <b id="n-encode">–</b></h2><p id="s-encode">&nbsp;</p>
+      <button class="patch" data-recover="reference" aria-pressed="true">Use the last good picture</button><button class="patch" data-recover="key" aria-pressed="false">Start again from nothing</button></div>
+    <div style="--ink:#a868b8"><h2>Network <b id="n-network">–</b></h2><p id="s-network">&nbsp;</p>
+      <button class="patch" data-weather="clear" aria-pressed="true">Cable</button><button class="patch" data-weather="cafe" aria-pressed="false">Busy café</button><button class="patch" data-weather="lift" aria-pressed="false">In a lift</button></div>
+    <div style="--ink:#1a9c7c"><h2>Screen <b id="n-screen">–</b></h2><p id="s-screen">&nbsp;</p>
+      <button class="patch" id="full">Fill the screen</button><button class="patch" id="hold" aria-pressed="false">Stop the bars</button></div>
+  </section>
+
+  <section class="story" aria-label="What happened">
+    <h2>What happened</h2>
+    <ol id="events"><li class="empty">Nothing has gone wrong yet. Press any button above.</li></ol>
+  </section>
+  <section class="console" aria-label="Console">
+    <h2 id="console-name">Console</h2>
+    <pre id="console" tabindex="0"></pre>
+  </section>
+</main>
+<script src="page.js" type="module"></script>
+</body>
+</html>
